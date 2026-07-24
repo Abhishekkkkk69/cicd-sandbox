@@ -1,0 +1,24 @@
+name: Sandbox CI Pipeline
+
+# Trigger this on pushes and pull requests to the main branch
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  run-dummy-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Say Hello
+        run: echo "Hello from the Sandbox! The pipeline triggered successfully."
+
+      - name: Pretend to run a test
+        run: |
+          echo "Running fake tests..."
+          sleep 2
+          echo "All tests passed! You are ready for the real project."
